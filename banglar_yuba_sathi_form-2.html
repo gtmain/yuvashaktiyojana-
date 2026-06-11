@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Banglar Yuba Sathi – Application Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bhagwa:      #FF6B00;
+    --bhagwa-deep: #C94E00;
+    --bhagwa-soft: #FF8C3A;
+    --bhagwa-glow: #FFB347;
+    --cream:       #FFF8F0;
+    --cream-mid:   #FFE8CC;
+    --cream-deep:  #FFDAAA;
+    --text-dark:   #1A0A00;
+    --text-mid:    #4A2800;
+    --text-light:  #7A4A20;
+    --white:       #FFFFFF;
+    --shadow:      0 4px 24px rgba(201,78,0,0.12);
+    --shadow-lg:   0 8px 40px rgba(201,78,0,0.18);
+    --radius:      14px;
+    --radius-sm:   8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--cream); font-family: 'Poppins','Noto Sans Bengali',sans-serif; color: var(--text-dark); min-height: 100vh; }
+
+  .header { background: linear-gradient(135deg, var(--bhagwa-deep) 0%, var(--bhagwa) 50%, var(--bhagwa-glow) 100%); padding: 0; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+  .header-inner { max-width: 900px; margin: 0 auto; padding: 36px 24px 28px; display: flex; align-items: center; gap: 24px; position: relative; z-index: 1; }
+  .header-emblem { width: 72px; height: 72px; flex-shrink: 0; background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.35); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+  .header-text { color: var(--white); }
+  .header-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.85; margin-bottom: 4px; }
+  .header-title { font-size: clamp(22px,4vw,30px); font-weight: 700; line-height: 1.2; letter-spacing: -0.3px; }
+  .header-subtitle { font-family: 'Noto Sans Bengali',sans-serif; font-size: 15px; opacity: 0.9; margin-top: 4px; font-weight: 400; }
+  .header-bar { background: var(--bhagwa-deep); padding: 10px 24px; text-align: center; color: var(--cream-deep); font-size: 12px; letter-spacing: 0.5px; }
+
+  .progress-wrapper { background: var(--white); border-bottom: 1px solid var(--cream-deep); position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 12px rgba(201,78,0,0.08); }
+  .progress-inner { max-width: 900px; margin: 0 auto; padding: 16px 24px; display: flex; gap: 8px; align-items: center; }
+  .step { display: flex; align-items: center; gap: 8px; flex: 1; cursor: pointer; }
+  .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--cream-deep); color: var(--text-light); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .3s; }
+  .step.active .step-num { background: var(--bhagwa); color: var(--white); box-shadow: 0 0 0 4px rgba(255,107,0,0.2); }
+  .step.done .step-num { background: var(--bhagwa-deep); color: var(--white); }
+  .step-label { font-size: 11px; font-weight: 500; color: var(--text-light); line-height: 1.2; }
+  .step.active .step-label { color: var(--bhagwa); }
+  .step-line { flex: 1; height: 2px; background: var(--cream-deep); border-radius: 2px; }
+
+  .main { max-width: 900px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  .section-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 28px; overflow: hidden; border: 1px solid rgba(255,107,0,0.08); display: none; }
+  .section-card.visible { display: block; }
+  .section-head { background: linear-gradient(90deg, var(--bhagwa) 0%, var(--bhagwa-soft) 100%); padding: 18px 28px; display: flex; align-items: center; gap: 14px; }
+  .section-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .section-title { color: var(--white); font-weight: 600; font-size: 16px; }
+  .section-subtitle { color: rgba(255,255,255,0.82); font-size: 12px; margin-top: 2px; font-family: 'Noto Sans Bengali',sans-serif; }
+  .section-body { padding: 28px; }
+
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width:620px) { .grid-2,.grid-3 { grid-template-columns: 1fr; } }
+  .col-span-2 { grid-column: span 2; }
+  @media(max-width:620px) { .col-span-2 { grid-column: span 1; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--text-mid); letter-spacing: 0.3px; text-transform: uppercase; }
+  .field .bengali-label { font-family: 'Noto Sans Bengali',sans-serif; font-size: 12px; color: var(--text-light); font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .field input,.field select,.field textarea { border: 1.5px solid var(--cream-deep); border-radius: var(--radius-sm); padding: 11px 14px; font-size: 14px; font-family: 'Poppins',sans-serif; color: var(--text-dark); background: var(--cream); transition: border-color .2s,box-shadow .2s,background .2s; outline: none; width: 100%; }
+  .field input:focus,.field select:focus,.field textarea:focus { border-color: var(--bhagwa); background: var(--white); box-shadow: 0 0 0 3px rgba(255,107,0,0.12); }
+  .field input::placeholder { color: #C4A88C; }
+  .field textarea { resize: vertical; min-height: 80px; }
+  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23FF6B00' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+
+  .option-group { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+  .option-label { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 50px; border: 1.5px solid var(--cream-deep); cursor: pointer; font-size: 13px; color: var(--text-mid); transition: all .2s; user-select: none; background: var(--cream); }
+  .option-label:hover { border-color: var(--bhagwa-soft); background: var(--cream-deep); }
+  .option-label input { display: none; }
+  .option-label.checked { border-color: var(--bhagwa); background: linear-gradient(135deg,#FFF0E0,#FFE4C0); color: var(--bhagwa-deep); font-weight: 600; }
+  .option-label .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .option-label.checked .dot::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--bhagwa); }
+
+  .date-row { display: flex; gap: 10px; }
+  .date-row input { text-align: center; }
+
+  .divider { height: 1px; background: linear-gradient(90deg,transparent,var(--cream-deep),transparent); margin: 24px 0; }
+
+  .info-box { background: linear-gradient(135deg,#FFF3E0,#FFE8C8); border: 1px solid var(--bhagwa-glow); border-radius: var(--radius-sm); padding: 14px 18px; font-size: 13px; color: var(--text-mid); display: flex; gap: 10px; align-items: flex-start; margin-bottom: 20px; }
+  .info-box span:first-child { font-size: 18px; flex-shrink: 0; }
+
+  .declaration-item { display: flex; gap: 14px; padding: 14px 18px; background: var(--cream); border-radius: var(--radius-sm); border: 1px solid var(--cream-deep); margin-bottom: 12px; cursor: pointer; transition: all .2s; }
+  .declaration-item:hover { border-color: var(--bhagwa-soft); }
+  .declaration-item.checked { border-color: var(--bhagwa); background: #FFF5EB; }
+  .declaration-num { width: 24px; height: 24px; border-radius: 50%; background: var(--bhagwa); color: var(--white); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .declaration-text { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+  .declaration-bengali { font-family: 'Noto Sans Bengali',sans-serif; font-size: 12px; color: var(--text-light); margin-top: 4px; }
+  .declaration-checkbox { display: none; }
+
+  .doc-list { display: flex; flex-direction: column; gap: 10px; }
+  .doc-item { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--cream); border: 1.5px dashed var(--cream-deep); border-radius: var(--radius-sm); font-size: 13px; color: var(--text-mid); transition: all .2s; flex-wrap: wrap; }
+  .doc-item:hover { border-color: var(--bhagwa-soft); background: var(--cream-deep); }
+  .doc-icon { font-size: 20px; }
+  .doc-label { flex: 1; min-width: 160px; }
+  .doc-bengali { font-family: 'Noto Sans Bengali',sans-serif; font-size: 11px; color: var(--text-light); }
+  .doc-size-hint { font-size: 10px; color: #999; margin-top: 2px; }
+  .doc-num { width: 22px; height: 22px; border-radius: 50%; background: var(--bhagwa-glow); color: var(--white); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .file-status { font-size: 11px; margin-top: 3px; }
+  .file-status.ok  { color: #1A6E00; }
+  .file-status.err { color: #CC0000; }
+
+  .nav-bar { max-width: 900px; margin: 0 auto; padding: 0 24px 40px; display: flex; gap: 14px; justify-content: space-between; align-items: center; }
+  .btn { padding: 13px 32px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all .25s; font-family: 'Poppins',sans-serif; display: flex; align-items: center; gap: 8px; }
+  .btn-outline { background: transparent; border: 2px solid var(--bhagwa); color: var(--bhagwa); }
+  .btn-outline:hover { background: var(--cream-deep); }
+  .btn-primary { background: linear-gradient(135deg,var(--bhagwa) 0%,var(--bhagwa-deep) 100%); color: var(--white); box-shadow: 0 4px 16px rgba(201,78,0,0.3); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,78,0,0.4); }
+  .btn-submit { background: linear-gradient(135deg,#1A6E00 0%,#2E9900 100%); color: var(--white); box-shadow: 0 4px 16px rgba(26,110,0,0.3); }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,110,0,0.4); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+  /* LOADING OVERLAY */
+  .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(255,248,240,0.93); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .loading-overlay.visible { display: flex; }
+  .spinner { width: 54px; height: 54px; border: 5px solid var(--cream-deep); border-top-color: var(--bhagwa); border-radius: 50%; animation: spin 0.85s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 16px; font-weight: 600; color: var(--bhagwa-deep); }
+  .loading-sub  { font-size: 13px; color: var(--text-light); font-family: 'Noto Sans Bengali',sans-serif; }
+
+  /* SUCCESS */
+  .success-screen { display: none; text-align: center; padding: 60px 24px 80px; max-width: 720px; margin: 0 auto; }
+  .success-screen.visible { display: block; }
+  .success-icon { font-size: 80px; margin-bottom: 20px; animation: bounce .65s ease; }
+  @keyframes bounce { 0%{transform:scale(0)} 60%{transform:scale(1.15)} 100%{transform:scale(1)} }
+  .success-title   { font-size: 26px; font-weight: 700; color: #1A6E00; margin-bottom: 6px; }
+  .success-bengali { font-family: 'Noto Sans Bengali',sans-serif; font-size: 16px; color: var(--text-mid); margin-bottom: 28px; }
+  .success-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 36px; border: 2px solid var(--bhagwa-glow); margin-bottom: 28px; }
+  .app-num-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; }
+  .app-num { font-size: 28px; font-weight: 700; color: var(--bhagwa-deep); letter-spacing: 3px; background: var(--cream-deep); display: inline-block; padding: 14px 32px; border-radius: 50px; border: 2px dashed var(--bhagwa-glow); }
+  .copy-btn { margin-top: 18px; padding: 10px 26px; border-radius: 50px; border: 2px solid var(--bhagwa); background: transparent; color: var(--bhagwa); font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Poppins',sans-serif; transition: all .2s; }
+  .copy-btn:hover { background: var(--bhagwa); color: var(--white); }
+  .success-note { font-size: 13px; color: var(--text-light); line-height: 1.9; }
+  .doc-upload-item { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; text-align: left; }
+  .doc-upload-item.uploaded { background: #F0FFF0; color: #1A6E00; }
+  .doc-upload-item.failed   { background: #FFF3F0; color: #CC0000; }
+  .doc-upload-item.skipped  { background: #FAFAFA; color: var(--text-light); }
+
+  .group-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--bhagwa); padding-bottom: 10px; border-bottom: 2px solid var(--cream-deep); margin-bottom: 18px; }
+  .req { color: var(--bhagwa); margin-left: 2px; }
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text" id="loadingText">Submitting your application…</div>
+  <div class="loading-sub"  id="loadingSub">আপনার আবেদন জমা দেওয়া হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন…</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-emblem">🏛️</div>
+    <div class="header-text">
+      <div class="header-eyebrow">Government of West Bengal</div>
+      <div class="header-title">Banglar Yuba Sathi Scheme</div>
+      <div class="header-subtitle">বাংলার যুবসাথী প্রকল্প — আবেদন পত্র</div>
+    </div>
+  </div>
+  <div class="header-bar">To be filled in English Capital Letters Only &nbsp;|&nbsp; ইংরেজি বড় হাতের অক্ষরে পূরণ করুন</div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrapper" id="progressBar">
+  <div class="progress-inner">
+    <div class="step active" onclick="goTo(1)"><div class="step-num">1</div><div class="step-label">Personal<br>Details</div></div>
+    <div class="step-line"></div>
+    <div class="step" onclick="goTo(2)"><div class="step-num">2</div><div class="step-label">Address &amp;<br>Education</div></div>
+    <div class="step-line"></div>
+    <div class="step" onclick="goTo(3)"><div class="step-num">3</div><div class="step-label">Bank<br>Details</div></div>
+    <div class="step-line"></div>
+    <div class="step" onclick="goTo(4)"><div class="step-num">4</div><div class="step-label">Declaration<br>&amp; Documents</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="mainArea">
+
+  <!-- PAGE 1 -->
+  <div class="section-card visible" id="page1">
+    <div class="section-head"><div class="section-icon">👤</div><div><div class="section-title">Personal Information</div><div class="section-subtitle">ব্যক্তিগত তথ্য</div></div></div>
+    <div class="section-body">
+      <div class="info-box"><span>ℹ️</span><span>Please ensure all details match your Aadhaar card exactly. Fields marked <span class="req">*</span> are mandatory.</span></div>
+
+      <p class="group-label">Beneficiary Details</p>
+      <div class="grid grid-2" style="margin-bottom:24px">
+        <div class="field col-span-2">
+          <label>Beneficiary Name (As in MP / Equivalent Exam) <span class="req">*</span></label>
+          <span class="bengali-label">উপভোক্তার নাম (মাধ্যমিক বা সমতুল্য পরীক্ষা অনুযায়ী)</span>
+          <input type="text" id="f_name" placeholder="FULL NAME IN CAPITALS" style="text-transform:uppercase"/>
+        </div>
+        <div class="field"><label>Father's Name <span class="req">*</span></label><span class="bengali-label">পিতার নাম</span><input type="text" id="f_father" placeholder="FATHER'S FULL NAME" style="text-transform:uppercase"/></div>
+        <div class="field"><label>Mother's Name <span class="req">*</span></label><span class="bengali-label">মাতার নাম</span><input type="text" id="f_mother" placeholder="MOTHER'S FULL NAME" style="text-transform:uppercase"/></div>
+        <div class="field"><label>Spouse Name</label><span class="bengali-label">স্বামী বা স্ত্রীর নাম</span><input type="text" id="f_spouse" placeholder="IF APPLICABLE" style="text-transform:uppercase"/></div>
+        <div class="field"><label>Certificate No.</label><span class="bengali-label">সার্টিফিকেট নম্বর</span><input type="text" id="f_cert" placeholder="Certificate number"/></div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="group-label">Date of Birth &amp; Age</p>
+      <div class="grid grid-2" style="margin-bottom:24px">
+        <div class="field">
+          <label>Date of Birth (DD/MM/YYYY) <span class="req">*</span></label>
+          <span class="bengali-label">জন্ম তারিখ</span>
+          <div class="date-row">
+            <input type="text" id="f_dob_dd" maxlength="2" placeholder="DD" style="width:70px"/>
+            <input type="text" id="f_dob_mm" maxlength="2" placeholder="MM" style="width:70px"/>
+            <input type="text" id="f_dob_yyyy" maxlength="4" placeholder="YYYY"/>
+          </div>
+        </div>
+        <div class="field"><label>Age as on 01/04/2026</label><span class="bengali-label">০১/০৪/২০২৬ তারিখে বয়স</span><input type="number" id="f_age" placeholder="Age in years" min="1" max="99"/></div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="group-label">Gender &amp; Marital Status</p>
+      <div class="grid grid-2" style="margin-bottom:24px">
+        <div class="field">
+          <label>Gender <span class="req">*</span> <span class="bengali-label" style="display:inline">লিঙ্গ</span></label>
+          <div class="option-group">
+            <label class="option-label" onclick="sel(this,'gender')"><input type="radio" name="gender" value="Male"/><span class="dot"></span> Male (পুরুষ)</label>
+            <label class="option-label" onclick="sel(this,'gender')"><input type="radio" name="gender" value="Female"/><span class="dot"></span> Female (মহিলা)</label>
+            <label class="option-label" onclick="sel(this,'gender')"><input type="radio" name="gender" value="Others"/><span class="dot"></span> Others (অন্যান্য)</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Marital Status <span class="bengali-label" style="display:inline">বৈবাহিক অবস্থা</span></label>
+          <div class="option-group">
+            <label class="option-label" onclick="sel(this,'marital')"><input type="radio" name="marital" value="Unmarried"/><span class="dot"></span> Unmarried</label>
+            <label class="option-label" onclick="sel(this,'marital')"><input type="radio" name="marital" value="Married"/><span class="dot"></span> Married</label>
+            <label class="option-label" onclick="sel(this,'marital')"><input type="radio" name="marital" value="Widow/Widower"/><span class="dot"></span> Widow/Widower</label>
+            <label class="option-label" onclick="sel(this,'marital')"><input type="radio" name="marital" value="Separated"/><span class="dot"></span> Separated</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="group-label">Category &amp; Contact</p>
+      <div class="grid grid-2">
+        <div class="field">
+          <label>Category <span class="bengali-label" style="display:inline">শ্রেণী</span></label>
+          <select id="f_category">
+            <option value="">General (সাধারণ)</option>
+            <option>SC – Scheduled Caste</option>
+            <option>ST – Scheduled Tribe</option>
+            <option>OBC – Other Backward Class</option>
+          </select>
+        </div>
+        <div class="field"><label>Present Occupation</label><input type="text" id="f_occupation" placeholder="Current occupation"/></div>
+        <div class="field"><label>Mobile Number <span class="req">*</span></label><span class="bengali-label">মোবাইল নম্বর (ব্যাঙ্ক লিঙ্কযুক্ত)</span><input type="tel" id="f_mobile" maxlength="10" placeholder="10-digit mobile"/></div>
+        <div class="field"><label>Email ID</label><span class="bengali-label">ইমেইল আইডি</span><input type="email" id="f_email" placeholder="example@email.com"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="section-card" id="page2">
+    <div class="section-head"><div class="section-icon">🏠</div><div><div class="section-title">Address &amp; Educational Details</div><div class="section-subtitle">ঠিকানা ও শিক্ষাগত বিবরণ</div></div></div>
+    <div class="section-body">
+      <p class="group-label">Residential Address</p>
+      <div class="grid grid-2" style="margin-bottom:24px">
+        <div class="field"><label>House / Premise No.</label><span class="bengali-label">বাড়ির নম্বর</span><input type="text" id="f_house" placeholder="House/Premise No."/></div>
+        <div class="field"><label>Village / Town / City <span class="req">*</span></label><span class="bengali-label">গ্রাম / শহর</span><input type="text" id="f_village" placeholder="Enter locality"/></div>
+        <div class="field"><label>Police Station <span class="req">*</span></label><span class="bengali-label">থানা</span><input type="text" id="f_ps" placeholder="Police station name"/></div>
+        <div class="field"><label>Post Office <span class="req">*</span></label><span class="bengali-label">ডাকঘর</span><input type="text" id="f_po" placeholder="Post office name"/></div>
+        <div class="field"><label>GP / Ward No.</label><span class="bengali-label">গ্রাম পঞ্চায়েত / ওয়ার্ড নম্বর</span><input type="text" id="f_gp" placeholder="GP / Ward No."/></div>
+        <div class="field"><label>Block / Municipality</label><span class="bengali-label">ব্লক / পৌরসভা</span><input type="text" id="f_block" placeholder="Block/Municipality/Corp."/></div>
+        <div class="field">
+          <label>District <span class="req">*</span></label><span class="bengali-label">জেলা</span>
+          <select id="f_district">
+            <option value="">Select District</option>
+            <option>Alipurduar</option><option>Bankura</option><option>Birbhum</option>
+            <option>Cooch Behar</option><option>Dakshin Dinajpur</option><option>Darjeeling</option>
+            <option>Hooghly</option><option>Howrah</option><option>Jalpaiguri</option>
+            <option>Jhargram</option><option>Kalimpong</option><option>Kolkata</option>
+            <option>Malda</option><option>Murshidabad</option><option>Nadia</option>
+            <option>North 24 Parganas</option><option>Paschim Bardhaman</option>
+            <option>Paschim Medinipur</option><option>Purba Bardhaman</option>
+            <option>Purba Medinipur</option><option>Purulia</option>
+            <option>South 24 Parganas</option><option>Uttar Dinajpur</option>
+          </select>
+        </div>
+        <div class="field"><label>Pin Code <span class="req">*</span></label><span class="bengali-label">পিন কোড</span><input type="text" id="f_pin" maxlength="6" placeholder="6-digit PIN"/></div>
+        <div class="field col-span-2"><label>State</label><input type="text" value="WEST BENGAL" readonly style="background:#FFF0E0;color:var(--bhagwa-deep);font-weight:600;"/></div>
+      </div>
+
+      <div class="divider"></div>
+      <p class="group-label">Educational Qualification (Highest)</p>
+      <div class="info-box"><span>📋</span><span>Madhyamik (MP) or equivalent examination details — শিক্ষাগত যোগ্যতা (সর্বোচ্চ)</span></div>
+      <div class="grid grid-3">
+        <div class="field"><label>Board <span class="req">*</span></label><select id="f_board"><option value="">Select Board</option><option>WBBSE</option><option>CBSE</option><option>ICSE</option><option>WBBME</option><option>Others</option></select></div>
+        <div class="field"><label>Roll No.</label><span class="bengali-label">রোল</span><input type="text" id="f_roll" placeholder="Exam roll number"/></div>
+        <div class="field"><label>No. of Subjects</label><input type="number" id="f_subjects" placeholder="No." min="1"/></div>
+        <div class="field"><label>Year of Passing <span class="req">*</span></label><span class="bengali-label">বর্ষ</span><input type="text" id="f_year" maxlength="4" placeholder="YYYY"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="section-card" id="page3">
+    <div class="section-head"><div class="section-icon">🏦</div><div><div class="section-title">Bank Account Details</div><div class="section-subtitle">ব্যাঙ্ক অ্যাকাউন্ট (আধার কার্ডের সাথে সংযুক্ত)</div></div></div>
+    <div class="section-body">
+      <div class="info-box"><span>⚠️</span><span>Bank account must be linked with your Aadhaar number. — ব্যাঙ্ক অ্যাকাউন্ট অবশ্যই আধার নম্বরের সাথে সংযুক্ত থাকতে হবে।</span></div>
+      <div class="grid grid-2">
+        <div class="field"><label>Bank Name <span class="req">*</span></label><span class="bengali-label">ব্যাঙ্কের নাম</span><input type="text" id="f_bankname" placeholder="Full bank name" style="text-transform:uppercase"/></div>
+        <div class="field"><label>Branch Name <span class="req">*</span></label><span class="bengali-label">ব্যাঙ্ক শাখা</span><input type="text" id="f_branch" placeholder="Branch name" style="text-transform:uppercase"/></div>
+        <div class="field col-span-2"><label>Bank Account Number <span class="req">*</span></label><span class="bengali-label">ব্যাঙ্ক অ্যাকাউন্ট নম্বর</span><input type="text" id="f_accnum" placeholder="Enter account number"/></div>
+        <div class="field"><label>IFSC Code <span class="req">*</span></label><span class="bengali-label">আই.এফ.এস.সি. কোড</span><input type="text" id="f_ifsc" maxlength="11" placeholder="SBIN0001234" style="text-transform:uppercase"/></div>
+      </div>
+      <div class="divider"></div>
+      <p class="group-label">Other Financial Assistance</p>
+      <div class="field">
+        <label>Are you receiving financial assistance from Govt. (except educational/scholarship)?</label>
+        <span class="bengali-label">অন্য কোনো সরকারি সাহায্য পান কিনা</span>
+        <div class="option-group" style="margin-top:8px">
+          <label class="option-label" onclick="sel(this,'govt_assist')"><input type="radio" name="govt_assist" value="Yes"/><span class="dot"></span> Yes (হ্যাঁ)</label>
+          <label class="option-label" onclick="sel(this,'govt_assist')"><input type="radio" name="govt_assist" value="No"/><span class="dot"></span> No (না)</label>
+        </div>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>If yes, give details</label>
+        <span class="bengali-label">বিস্তারিত বিবরণ দিন</span>
+        <textarea id="f_govtdetails" placeholder="Provide details of the assistance received..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="section-card" id="page4">
+    <div class="section-head"><div class="section-icon">📜</div><div><div class="section-title">Self Declaration &amp; Documents</div><div class="section-subtitle">স্ব-ঘোষণা ও সংযুক্ত নথিপত্র</div></div></div>
+    <div class="section-body">
+      <p class="group-label" style="margin-bottom:16px">Self Declaration — স্ব-ঘোষণা</p>
+      <p style="font-size:13px;color:var(--text-mid);margin-bottom:16px;">I hereby declare that — click each to confirm:</p>
+
+      <div class="declaration-item" onclick="toggleDecl(this)"><input type="checkbox" class="declaration-checkbox"/><div class="declaration-num">1</div><div><div class="declaration-text">I am a permanent resident of West Bengal.</div><div class="declaration-bengali">আমি পশ্চিমবঙ্গের স্থায়ী বাসিন্দা।</div></div></div>
+      <div class="declaration-item" onclick="toggleDecl(this)"><input type="checkbox" class="declaration-checkbox"/><div class="declaration-num">2</div><div><div class="declaration-text">I am an unemployed person till date and I am not receiving any assistance under any social security scheme or any allowances of the Govt. of West Bengal except for any State provided financial assistance for educational benefit or scholarship.</div><div class="declaration-bengali">আমি অদ্যবধি একজন বেকার এবং পশ্চিমবঙ্গ সরকারের কোনো সামাজিক নিরাপত্তা প্রকল্পের আওতায় সাহায্য পাচ্ছি না।</div></div></div>
+      <div class="declaration-item" onclick="toggleDecl(this)"><input type="checkbox" class="declaration-checkbox"/><div class="declaration-num">3</div><div><div class="declaration-text">All the information and documents submitted by me are correct to the best of my knowledge. In case any information/document is found to be false, penal action shall be taken and the benefit will be terminated.</div><div class="declaration-bengali">আমার দ্বারা জমাকৃত সমস্ত তথ্য এবং নথিপত্র সত্য।</div></div></div>
+      <div class="declaration-item" onclick="toggleDecl(this)"><input type="checkbox" class="declaration-checkbox"/><div class="declaration-num">4</div><div><div class="declaration-text">I have no objection in authenticating myself with Aadhaar Based Authentication System and give my voluntary consent under the Aadhaar Act, 2016 for seeding my Aadhaar number for matters relating to Banglar Yuba Sathi.</div><div class="declaration-bengali">আধার ভিত্তিক প্রমাণীকরণ ব্যবস্থার মাধ্যমে আমার আধার নম্বর সিডিং করতে কোনো আপত্তি নেই।</div></div></div>
+
+      <div class="divider"></div>
+      <p class="group-label" style="margin-bottom:8px">Enclosure List — PDF only, max 250 KB each</p>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:16px;font-family:'Noto Sans Bengali',sans-serif;">সংযুক্ত নথিপত্র — শুধুমাত্র PDF, সর্বোচ্চ ২৫০ কেবি</p>
+
+      <div class="doc-list">
+        <div class="doc-item">
+          <div class="doc-num">1</div><div class="doc-icon">📄</div>
+          <div class="doc-label">Madhyamik / Equivalent Admit Card<div class="doc-bengali">মাধ্যমিক বা সমতুল্য অ্যাডমিট কার্ড</div><div class="doc-size-hint">PDF · Max 250 KB</div></div>
+          <div><input type="file" id="doc_admit" accept=".pdf" onchange="checkFile(this,'st_admit')"/><div class="file-status" id="st_admit"></div></div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-num">2</div><div class="doc-icon">📋</div>
+          <div class="doc-label">Mark Sheet / Certificate<div class="doc-bengali">মার্কশিট / সার্টিফিকেট</div><div class="doc-size-hint">PDF · Max 250 KB</div></div>
+          <div><input type="file" id="doc_marksheet" accept=".pdf" onchange="checkFile(this,'st_marksheet')"/><div class="file-status" id="st_marksheet"></div></div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-num">3</div><div class="doc-icon">🪪</div>
+          <div class="doc-label">Copy of Aadhaar Card<div class="doc-bengali">আধার কার্ডের কপি</div><div class="doc-size-hint">PDF · Max 250 KB</div></div>
+          <div><input type="file" id="doc_aadhaar" accept=".pdf" onchange="checkFile(this,'st_aadhaar')"/><div class="file-status" id="st_aadhaar"></div></div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-num">4</div><div class="doc-icon">🗳️</div>
+          <div class="doc-label">Copy of Voter Card<div class="doc-bengali">ভোটার কার্ডের কপি</div><div class="doc-size-hint">PDF · Max 250 KB</div></div>
+          <div><input type="file" id="doc_voter" accept=".pdf" onchange="checkFile(this,'st_voter')"/><div class="file-status" id="st_voter"></div></div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-num">5</div><div class="doc-icon">🏦</div>
+          <div class="doc-label">Pass Book / Cancelled Cheque<div class="doc-bengali">পাশ বইয়ের প্রথম পাতা / বাতিল চেক</div><div class="doc-size-hint">PDF · Max 250 KB</div></div>
+          <div><input type="file" id="doc_passbook" accept=".pdf" onchange="checkFile(this,'st_passbook')"/><div class="file-status" id="st_passbook"></div></div>
+        </div>
+        <div class="doc-item">
+          <div class="doc-num">6</div><div class="doc-icon">📑</div>
+          <div class="doc-label">SC/ST/OBC Certificate (if applicable)<div class="doc-bengali">জাতি শংসাপত্র (প্রযোজ্য ক্ষেত্রে)</div><div class="doc-size-hint">PDF · Max 250 KB · Optional</div></div>
+          <div><input type="file" id="doc_caste" accept=".pdf" onchange="checkFile(this,'st_caste')"/><div class="file-status" id="st_caste"></div></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="field"><label>Application Date <span class="req">*</span></label><span class="bengali-label">তারিখ</span><input type="date" id="f_appdate" style="max-width:220px"/></div>
+    </div>
+  </div>
+
+</div><!-- end mainArea -->
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">Your Application is Successfully Submitted</div>
+  <div class="success-bengali">আপনার আবেদন সফলভাবে জমা দেওয়া হয়েছে</div>
+
+  <div class="success-card">
+    <div class="app-num-label">Your Application Number — ভবিষ্যৎ রেফারেন্সের জন্য</div>
+    <div class="app-num" id="displayAppNum">WBYS2026XXXXXX</div>
+    <br/>
+    <button class="copy-btn" onclick="copyAppNum()">📋 Copy Application Number</button>
+    <p style="margin-top:20px;font-size:13px;color:var(--text-mid);line-height:1.9;">
+      Please save this number for <strong>future reference</strong>.<br>
+      এই নম্বরটি ভবিষ্যতে ব্যবহারের জন্য সংরক্ষণ করুন।
+    </p>
+    <div class="divider"></div>
+    <div id="docSummary"></div>
+  </div>
+
+  <div class="success-note">
+    Your application for <strong>Banglar Yuba Sathi Scheme</strong> has been received and all data has been securely recorded in the database.<br><br>
+    বাংলার যুবসাথী প্রকল্পের জন্য আপনার আবেদন গ্রহণ করা হয়েছে এবং ডেটাবেসে নথিভুক্ত করা হয়েছে।
+  </div>
+</div>
+
+<!-- NAV BAR -->
+<div class="nav-bar" id="navBar">
+  <button class="btn btn-outline" id="prevBtn" onclick="navigate(-1)" style="display:none">← Previous</button>
+  <div style="flex:1"></div>
+  <button class="btn btn-primary" id="nextBtn" onclick="navigate(1)">Next &nbsp;→</button>
+</div>
+
+<script>
+// ════════════════════════════════════════════════
+//   SUPABASE CONFIG  —  replace with your values
+// ════════════════════════════════════════════════
+const SUPABASE_URL     = 'https://dfskhsuvyjktmtiavfhs.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRmc2toc3V2eWprdG10aWF2ZmhzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMjIyMTcsImV4cCI6MjA5NjU5ODIxN30.tptW8SC_hpqE6TIsI0iDEfZH9CHCu_-Hl0yK0EyevT8';
+const BUCKET           = 'yuba-sathi-documents';
+const TABLE            = 'yuba_sathi_applications';
+// ════════════════════════════════════════════════
+
+const MAX_BYTES = 256000; // 250 KB
+let current = 1;
+
+/* ── navigation ── */
+function goTo(n) {
+  if (n < 1 || n > 4) return;
+  document.getElementById('page' + current).classList.remove('visible');
+  document.querySelectorAll('.step').forEach((s, i) => {
+    s.classList.remove('active','done');
+    if (i+1 < n) s.classList.add('done');
+    if (i+1 === n) s.classList.add('active');
+  });
+  current = n;
+  document.getElementById('page' + current).classList.add('visible');
+  updateNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function navigate(dir) {
+  if (dir === 1 && current === 4) { submitForm(); return; }
+  goTo(current + dir);
+}
+function updateNav() {
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  prev.style.display = current > 1 ? 'flex' : 'none';
+  next.textContent = current === 4 ? '✓  Submit Application' : 'Next  →';
+  next.className = 'btn ' + (current === 4 ? 'btn-submit' : 'btn-primary');
+}
+
+/* ── radio select ── */
+function sel(el, group) {
+  document.querySelectorAll('[name="'+group+'"]').forEach(r => r.closest('.option-label').classList.remove('checked'));
+  el.classList.add('checked');
+  el.querySelector('input').checked = true;
+}
+
+/* ── declaration ── */
+function toggleDecl(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.declaration-checkbox').checked = el.classList.contains('checked');
+}
+
+/* ── file validation ── */
+function checkFile(inp, statusId) {
+  const s = document.getElementById(statusId);
+  if (!inp.files || !inp.files[0]) { s.textContent=''; return; }
+  const f = inp.files[0];
+  if (f.type !== 'application/pdf') {
+    s.textContent = '❌ Only PDF files allowed.'; s.className='file-status err'; inp.value=''; return;
+  }
+  if (f.size > MAX_BYTES) {
+    s.textContent = '❌ '+(f.size/1024|0)+' KB — must be under 250 KB.'; s.className='file-status err'; inp.value=''; return;
+  }
+  s.textContent = '✅ '+f.name+' ('+(f.size/1024|0)+' KB)'; s.className='file-status ok';
+}
+
+/* ── helpers ── */
+function getRadio(name) {
+  const el = document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : '';
+}
+function val(id) { return document.getElementById(id).value.trim(); }
+
+/* ── supabase REST ── */
+async function sbInsert(data) {
+  const r = await fetch(SUPABASE_URL+'/rest/v1/'+TABLE, {
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Prefer':'return=representation'},
+    body: JSON.stringify(data)
+  });
+  if (!r.ok) { const e=await r.json().catch(()=>{}); throw new Error(e?.message||'DB insert failed ('+r.status+')'); }
+  return r.json();
+}
+async function sbUpload(path, file) {
+  const r = await fetch(SUPABASE_URL+'/storage/v1/object/'+BUCKET+'/'+path, {
+    method:'POST',
+    headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/pdf','x-upsert':'false'},
+    body: file
+  });
+  if (!r.ok) { const e=await r.json().catch(()=>{}); throw new Error(e?.error||'Upload failed ('+r.status+')'); }
+  return path;
+}
+async function sbPatch(appNum, data) {
+  const r = await fetch(SUPABASE_URL+'/rest/v1/'+TABLE+'?application_number=eq.'+encodeURIComponent(appNum), {
+    method:'PATCH',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+    body: JSON.stringify(data)
+  });
+  if (!r.ok) throw new Error('Path update failed ('+r.status+')');
+}
+
+/* ── MAIN SUBMIT ── */
+async function submitForm() {
+  // declarations
+  if (!Array.from(document.querySelectorAll('.declaration-checkbox')).every(c=>c.checked)) {
+    alert('Please confirm all 4 declarations before submitting.'); return;
+  }
+  // file sizes
+  for (const id of ['doc_admit','doc_marksheet','doc_aadhaar','doc_voter','doc_passbook','doc_caste']) {
+    const inp = document.getElementById(id);
+    if (inp.files && inp.files[0] && inp.files[0].size > MAX_BYTES) {
+      alert('"'+inp.files[0].name+'" exceeds 250 KB. Please compress and re-upload.'); return;
+    }
+  }
+
+  // generate app number
+  const rand   = Math.floor(100000 + Math.random() * 900000);
+  const appNum = 'WBYS2026' + rand;
+
+  showLoad('Saving your application…','আবেদন সংরক্ষণ হচ্ছে…');
+  document.getElementById('nextBtn').disabled = true;
+
+  try {
+    const dob = [val('f_dob_dd'),val('f_dob_mm'),val('f_dob_yyyy')].filter(Boolean).join('/');
+
+    const payload = {
+      application_number:      appNum,
+      beneficiary_name:        val('f_name').toUpperCase(),
+      father_name:             val('f_father').toUpperCase(),
+      mother_name:             val('f_mother').toUpperCase(),
+      spouse_name:             val('f_spouse').toUpperCase()||null,
+      certificate_no:          val('f_cert')||null,
+      dob,
+      age:                     parseInt(val('f_age'))||null,
+      gender:                  getRadio('gender'),
+      marital_status:          getRadio('marital')||null,
+      category:                val('f_category')||null,
+      occupation:              val('f_occupation')||null,
+      mobile:                  val('f_mobile'),
+      email:                   val('f_email')||null,
+      house_no:                val('f_house')||null,
+      village_town:            val('f_village'),
+      police_station:          val('f_ps'),
+      post_office:             val('f_po'),
+      gp_ward:                 val('f_gp')||null,
+      block_municipality:      val('f_block')||null,
+      district:                val('f_district'),
+      pin_code:                val('f_pin'),
+      state:                   'WEST BENGAL',
+      board:                   val('f_board')||null,
+      roll_no:                 val('f_roll')||null,
+      num_subjects:            parseInt(val('f_subjects'))||null,
+      year_of_passing:         val('f_year')||null,
+      bank_name:               val('f_bankname').toUpperCase(),
+      branch_name:             val('f_branch').toUpperCase(),
+      account_number:          val('f_accnum'),
+      ifsc_code:               val('f_ifsc').toUpperCase(),
+      govt_assistance:         getRadio('govt_assist')||null,
+      govt_assistance_details: val('f_govtdetails')||null,
+      application_date:        val('f_appdate')||null,
+    };
+
+    // 1. Insert record
+    showLoad('Recording data in database…','ডেটাবেসে তথ্য সংরক্ষণ হচ্ছে…');
+    await sbInsert(payload);
+
+    // 2. Upload PDFs
+    const docs = [
+      {id:'doc_admit',    col:'doc_admit_card_path',  label:'Admit Card'},
+      {id:'doc_marksheet',col:'doc_marksheet_path',   label:'Mark Sheet'},
+      {id:'doc_aadhaar',  col:'doc_aadhaar_path',     label:'Aadhaar Card'},
+      {id:'doc_voter',    col:'doc_voter_card_path',  label:'Voter Card'},
+      {id:'doc_passbook', col:'doc_passbook_path',    label:'Pass Book'},
+      {id:'doc_caste',    col:'doc_caste_cert_path',  label:'Caste Certificate'},
+    ];
+
+    const pathUpdate  = {};
+    const uploadResults = [];
+
+    for (const d of docs) {
+      const inp = document.getElementById(d.id);
+      if (inp.files && inp.files[0]) {
+        showLoad('Uploading '+d.label+' to storage…','ফাইল আপলোড হচ্ছে…');
+        const filePath = appNum + '/' + d.id.replace('doc_','') + '.pdf';
+        try {
+          await sbUpload(filePath, inp.files[0]);
+          pathUpdate[d.col] = filePath;
+          uploadResults.push({label:d.label, status:'uploaded'});
+        } catch(e) {
+          uploadResults.push({label:d.label, status:'failed', error:e.message});
+        }
+      } else {
+        uploadResults.push({label:d.label, status:'skipped'});
+      }
+    }
+
+    // 3. Update doc paths
+    if (Object.keys(pathUpdate).length) {
+      showLoad('Updating document records…','নথির তথ্য আপডেট হচ্ছে…');
+      await sbPatch(appNum, pathUpdate);
+    }
+
+    // 4. Show success
+    hideLoad();
+    document.getElementById('mainArea').style.display    = 'none';
+    document.getElementById('navBar').style.display      = 'none';
+    document.getElementById('progressBar').style.display = 'none';
+
+    document.getElementById('displayAppNum').textContent = appNum;
+    window._appNum = appNum;
+
+    // doc summary
+    let html = '<p style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--bhagwa);margin-bottom:10px;">Document Upload Status</p>';
+    for (const r of uploadResults) {
+      if      (r.status==='uploaded') html += `<div class="doc-upload-item uploaded">✅ ${r.label} — Uploaded successfully</div>`;
+      else if (r.status==='failed')   html += `<div class="doc-upload-item failed">⚠️ ${r.label} — Upload failed: ${r.error}</div>`;
+      else                            html += `<div class="doc-upload-item skipped">— ${r.label} — Not provided</div>`;
+    }
+    document.getElementById('docSummary').innerHTML = html;
+    document.getElementById('successScreen').classList.add('visible');
+    window.scrollTo({top:0,behavior:'smooth'});
+
+  } catch(err) {
+    hideLoad();
+    document.getElementById('nextBtn').disabled = false;
+    alert('Submission error: '+err.message+'\n\nPlease check your Supabase URL and ANON KEY, then try again.');
+    console.error(err);
+  }
+}
+
+function showLoad(t,s) {
+  document.getElementById('loadingText').textContent = t;
+  document.getElementById('loadingSub').textContent  = s;
+  document.getElementById('loadingOverlay').classList.add('visible');
+}
+function hideLoad() { document.getElementById('loadingOverlay').classList.remove('visible'); }
+
+function copyAppNum() {
+  navigator.clipboard.writeText(window._appNum||'').then(()=>{
+    const b=document.querySelector('.copy-btn');
+    b.textContent='✅ Copied!';
+    setTimeout(()=>{ b.textContent='📋 Copy Application Number'; },2000);
+  });
+}
+
+updateNav();
+</script>
+</body>
+</html>
